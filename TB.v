@@ -40,3 +40,42 @@ initial begin
         $finish;
 end
 endmodule
+
+`ifdef __ICARUS__
+module XADC #(
+    parameter INIT_40 = 16'h0000,
+    parameter INIT_41 = 16'h0000,
+    parameter INIT_42 = 16'h0000
+) (
+    input         DCLK,
+    input         RESET,
+    input         DEN,
+    input         DWE,
+    input  [6:0]  DADDR,
+    input  [15:0] DI,
+    output [15:0] DO,
+    output        DRDY,
+    output        EOC,
+    output        EOS,
+    output        BUSY,
+    output [4:0]  CHANNEL,
+    output [7:0]  ALM,
+    output        OT,
+    input         CONVST,
+    input         CONVSTCLK,
+    input         VP,
+    input         VN,
+    input  [15:0] VAUXP,
+    input  [15:0] VAUXN,
+    output        JTAGBUSY,
+    output        JTAGLOCKED,
+    output        JTAGMODIFIED,
+    output [4:0]  MUXADDR
+);
+
+    assign DO   = 16'h0000;
+    assign DRDY = 1'b0;
+    assign EOC  = 1'b0;
+
+endmodule
+`endif
